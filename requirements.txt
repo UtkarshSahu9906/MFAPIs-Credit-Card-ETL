@@ -1,0 +1,8 @@
+requests
+beautifulsoup4
+pandas
+pdfplumber
+sqlalchemy
+psycopg[binary]
+python-dotenv
+apscheduler
