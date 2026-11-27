@@ -179,15 +179,8 @@ class HDFCExtractor:
             missing_fields = self.validate_card(card_data)
 
             if missing_fields:
-                invalid_count += 1
-
-                print(f"\nInvalid container #{invalid_count}")
-                print(f"Card name: {card_name or 'Unknown'}")
-                print(f"Missing fields: {missing_fields}")
-
-                print("HTML preview:", card.prettify()[:300])
-
-                continue
+               invalid_count += 1
+               continue
 
             # 11. Count valid records
             valid_count += 1
