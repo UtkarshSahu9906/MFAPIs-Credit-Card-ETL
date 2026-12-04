@@ -150,6 +150,16 @@ def execute(store, products, output, sample=False):
             if not sample:
                 warnings.extend(enrich(payload,lines,source["source_url"]))
                 payload.update(collector.links)
+            if not sample and source["card_name"] == "Gaj: Credit Card":
+                # The FAQ names the product and specifies the year the annual fee starts.
+                for line in lines:
+                    match = re.fullmatch(r"The Gaj: Credit Card comes with a Joining Fee of ₹([\d,]+) \+ GST and an Annual Fee \(applicable from second card anniversary year\) of ₹([\d,]+) \+ GST[.]?", " ".join(line.split()), re.I)
+                    if match:
+                        for key, value in zip(("joining_fee","annual_fee"),match.groups()):
+                            payload[key] = float(value.replace(",",""))
+                            payload["evidence"][key] = [line]
+                        warnings = [w for w in warnings if w not in {"conflicting joining_fee","conflicting annual_fee"}]
+                        break
             if source["issuer"] == "HSBC":
                 payload["eligibility_rules"] = hsbc_eligibility(lines)
             if not sample and source.get("fee_schedule"):

@@ -30,3 +30,9 @@ class EvidenceTests(unittest.TestCase):
         from extractors.catalog_rules import sbi_cashback_table
         rules=sbi_cashback_table(["Online 5% "+chr(96)+"2,000","Offline","(POS at Merchant Outlets)","1%",chr(96)+"2,000"],"https://example.org/terms.pdf")
         self.assertEqual([(r["reward_rate"],r["statement_cycle_cap"]) for r in rules],[(5,2000),(1,2000)])
+
+    def test_shared_joining_renewal_fee(self):
+        lines=["Joining/Renewal Membership Fee – ₹10,000/- plus Applicable Taxes"]
+        payload,_=parse(lines)
+        enrich(payload,lines,"https://www.hdfc.bank.in/test")
+        self.assertEqual((payload["joining_fee"],payload["annual_fee"]),(10000,10000))

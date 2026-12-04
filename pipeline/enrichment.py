@@ -20,6 +20,16 @@ def enrich(payload, lines, source):
         else:
             match = LABELED.match(line)
             fees = {("joining_fee" if match[1].lower()=="joining" or "(one-time)" in line.lower() else "annual_fee"):float(match[2].replace(",",""))} if match else {}
+        paired = re.match(r"^joining(?: fee)?\s*/\s*(?:renewal|annual)(?: membership)? fees?\s*(?:of)?[\s:|–-]*"+MONEY,line,re.I)
+        if paired:
+            fees = dict.fromkeys(("joining_fee","annual_fee"),float(paired[1].replace(",","")))
+        annual = re.match(r"^annual (?:card )?membership fee[\s:|–-]*"+MONEY,line,re.I)
+        if annual:
+            fees["annual_fee"]=float(annual[1].replace(",",""))
+        if "hsbc.bank.in/" in source or "au.bank.in/" in source:
+            for fee in re.finditer(r"\b(joining|annual(?: renewal)?) fee(?: for the [^?.,]{1,65} credit card| when you take out a new card)?\s*(?:is|of)?\s*"+MONEY,line,re.I):
+                field = "joining_fee" if fee[1].lower()=="joining" else "annual_fee"
+                fees[field]=float(fee[2].replace(",",""))
         # Multiple fee variants cannot be represented by one unconditional amount.
         if fees and re.search(r"/\s*(nil|zero|free|₹|INR|[0-9])",line,re.I):
             payload.setdefault("fee_options",[]).append(line)
