@@ -127,7 +127,8 @@
   {
     "issuer": "HSBC",
     "card_name": "Live+ Card",
-    "source_url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/"
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "terms_url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf"
   },
   {
     "issuer": "HSBC",

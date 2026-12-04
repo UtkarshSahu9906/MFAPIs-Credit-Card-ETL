@@ -46,3 +46,7 @@ Compare the candidate with archived source material. Use the observation UUID wi
 ## Verification and maintenance
 
 The acceptance workflow installs parser dependencies, starts temporary PostgreSQL, runs HTML/PDF and review tests, and replays the sample twice. Push and manual runs also attempt live retrieval against a fresh database and upload execution artifacts. Issuer access restrictions and changed layouts can produce failed or flagged results. A successful sample replay does not establish current source availability. For a renamed product, reconcile the catalog key before loading. Review changed redirects and fee conditions against the official product page. Sample data older than 90 days is flagged by design.
+
+## Combined coverage report
+
+Run `python -m pipeline.coverage` to collect all live pages. For failed URLs with no accepted record, this command imports a dated official-source excerpt only when it contains captured facts. The export labels these rows `mapped_partial`. The live report still counts the original fetch failure. Stale excerpts go to review. The GitHub coverage job checks for at least 50 loaded cards across ten issuers in the combined export. Inspect `live/quality.json` for live-only coverage and `live/combined/quality.json` for the combined breakdown. Archived raw documents, machine-readable data, and both reports are downloadable from the run artifact. 

@@ -79,7 +79,7 @@ class Store:
                 result = "inserted"
                 self.sql("INSERT INTO mf_issuers VALUES (?,?) ON CONFLICT DO NOTHING",(bank,issuer))
                 known = sum(bool(group) for group in (payload["evidence"],payload["benefits"],payload["rewards"],payload.get("eligibility_rules")))
-                self.sql("INSERT INTO mf_cards VALUES (?,?,?,?,?,?,?,?,?,?,?)",(card,bank,name,url,url,stamp,stamp,"partial",known/4,1,encode(payload)))
+                self.sql("INSERT INTO mf_cards VALUES (?,?,?,?,?,?,?,?,?,?,?)",(card,bank,name,url,url,stamp,stamp,"mapped_partial" if kind=="mapped_excerpt" else "partial",known/4,1,encode(payload)))
             self.sql("INSERT INTO mf_history VALUES (?,?,?,?,?,?,?,?,?,?)",
                      (str(uuid.uuid4()),card,url,kind,stamp,digest,result,encode(payload),encode(issues),version))
         return result
@@ -146,9 +146,21 @@ def execute(store, products, output, sample=False):
                 else:
                     terms, terms_hash, terms_kind = collector.fetch(source["terms_url"])
                 payload["terms"] = dict(source_url=source["terms_url"], content_hash=terms_hash, source_type=terms_kind)
-                rules = sbi_cashback_table(terms,source["terms_url"])
+                if source["issuer"] == "HSBC":
+                    pdf_fields, pdf_issues = parse(terms)
+                    issues.extend(pdf_issues)
+                    for field in ("annual_fee","joining_fee"):
+                        if pdf_fields[field] is None:
+                            continue
+                        if payload[field] is not None and payload[field] != pdf_fields[field]:
+                            issues.append("HTML/PDF conflict: "+field)
+                        elif payload[field] is None:
+                            payload[field] = pdf_fields[field]
+                            payload["evidence"][field] = pdf_fields["evidence"][field]
+                            payload.setdefault("field_sources",{})[field] = source["terms_url"]
+                rules = sbi_cashback_table(terms,source["terms_url"]) if source["issuer"] == "SBI Card" else []
                 payload["rewards"].extend(rules)
-                if not rules:
+                if source["issuer"] == "SBI Card" and not rules:
                     issues.append("cashback PDF layout requires review")
             if not sample and not any((payload["evidence"],payload["benefits"],payload["rewards"],payload.get("eligibility_rules"))):
                 issues.append("no supported product facts")

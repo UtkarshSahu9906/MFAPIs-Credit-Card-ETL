@@ -4,7 +4,7 @@ import io
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 from urllib.robotparser import RobotFileParser
 
 from requests import Session
@@ -95,13 +95,14 @@ class Collector:
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
         self.rules = {}
 
-    def fetch(self, url):
+    def fetch(self, url, redirects=0):
         host = urlsplit(url)
         if host.scheme != "https" or not host.hostname:
             raise ValueError("expected official HTTPS source")
         root = "https://" + host.netloc
         if root not in self.rules:
-            response = self.session.get(root+"/robots.txt", timeout=25, allow_redirects=False)
+            self.rules[root] = None
+            response = self.session.get(root+"/robots.txt", timeout=(6,20), allow_redirects=False)
             rules = RobotFileParser()
             if response.status_code != 404:
                 if response.status_code != 200:
@@ -110,9 +111,16 @@ class Collector:
             else:
                 rules.parse([])
             self.rules[root] = rules
+        if self.rules[root] is None:
+            raise ValueError("issuer robots policy unavailable after retries")
         if not self.rules[root].can_fetch(AGENT, url):
             raise ValueError("source disallows collection")
-        response = self.session.get(url, timeout=30, allow_redirects=False)
+        response = self.session.get(url, timeout=(6,25), allow_redirects=False)
+        if response.is_redirect:
+            target = urljoin(url,response.headers["Location"])
+            if redirects >= 4 or urlsplit(target).netloc != host.netloc or urlsplit(target).scheme != "https":
+                raise ValueError("review redirected source URL: "+target)
+            return self.fetch(target, redirects+1)
         if response.status_code != 200:
             raise ValueError("source HTTP "+str(response.status_code))
         body = response.content
