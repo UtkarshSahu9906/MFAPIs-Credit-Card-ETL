@@ -75,10 +75,18 @@ def document(body, pdf=False, source=None, links=None):
     if pdf:
         import pdfplumber
         with pdfplumber.open(io.BytesIO(body)) as doc:
-            return "\n".join(page.extract_text() or "" for page in doc.pages).splitlines()
+            lines = []
+            for page in doc.pages:
+                page_text = page.extract_text() or ""
+                lines.extend(page_text.splitlines())
+                if "Renewal Fee" in page_text and "Credit Card Name" in page_text:
+                    for table in page.extract_tables():
+                        for cells in table:
+                            lines.append(" ".join(" ".join((cell or "").split()) for cell in cells))
+            return lines
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(body, "html.parser")
-    for tag in soup.select('script, style, nav, header, footer, aside, form, [class*="cardListing__"]'):
+    for tag in soup.select('script, style, nav, header, footer, aside, form, [class*="cardListing__"], #CreditCardChild, #explore_more'):
         tag.decompose()
     region = soup.select_one("main") or soup.body or soup
     if links is not None and source:

@@ -114,6 +114,7 @@ def execute(store, products, output, sample=False):
     output.mkdir(parents=True, exist_ok=True)
     run_id, started = str(uuid.uuid4()), now()
     collector = Collector(output/"raw")
+    fee_schedules = {}
     events, seen = [], set()
     for source in products:
         event = {key: source.get(key) for key in ("card_name","issuer","source_url")}
@@ -153,7 +154,9 @@ def execute(store, products, output, sample=False):
                 payload["eligibility_rules"] = hsbc_eligibility(lines)
             if not sample and source.get("fee_schedule"):
                 url = source["fee_schedule"]
-                fee_lines, fee_hash, fee_kind = collector.fetch(url)
+                if url not in fee_schedules:
+                    fee_schedules[url] = collector.fetch(url)
+                fee_lines, fee_hash, fee_kind = fee_schedules[url]
                 for row in fee_lines:
                     hit = re.match(re.escape(source["card_name"])+r"\s+([\d,]+)\s+([\d,]+)(?:\s|$)",row.strip(),re.I)
                     if hit:
