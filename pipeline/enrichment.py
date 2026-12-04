@@ -20,6 +20,10 @@ def enrich(payload, lines, source):
         else:
             match = LABELED.match(line)
             fees = {("joining_fee" if match[1].lower()=="joining" or "(one-time)" in line.lower() else "annual_fee"):float(match[2].replace(",",""))} if match else {}
+        # Multiple fee variants cannot be represented by one unconditional amount.
+        if fees and re.search(r"/\s*(nil|zero|free|₹|INR|[0-9])",line,re.I):
+            payload.setdefault("fee_options",[]).append(line)
+            fees = {}
         for key,value in fees.items():
             if payload[key] not in (None,value):
                 issues.append("conflicting "+key)
@@ -28,9 +32,20 @@ def enrich(payload, lines, source):
                 evidence=payload["evidence"].setdefault(key,[])
                 if line not in evidence:
                     evidence.append(line)
+        income = re.fullmatch(r"(?:an? )?(salaried|self[- ]employed) individual with (?:an? )?(monthly|annual) income of "+MONEY+r"[.]?",line,re.I)
+        if income:
+            field = "minimum_monthly_salary" if income[2].lower()=="monthly" else "minimum_annual_income"
+            rule = {"employment_type":income[1].lower().replace(" ","-"),field:float(income[3].replace(",","")),"income_evidence":line}
+            if rule not in payload.setdefault("eligibility_rules",[]):
+                payload["eligibility_rules"].append(rule)
+        points = re.match(r"^(?:earn|get|enjoy) (up to )?(\d+(?:\.\d+)?) (?:membership )?reward points? (?:on every|per|for every) "+MONEY+r"(?:\s|/|$)",line,re.I)
+        if points:
+            rule = dict(reward_type="points",reward_rate=float(points[2]),reward_unit="points per INR "+points[3],rate_is_maximum=bool(points[1]),spend_category=None,monthly_cap=None,exclusions=None,evidence=line,source_url=source)
+            if rule not in payload["rewards"]:
+                payload["rewards"].append(rule)
         if re.search(r"\b(?:reward points?|cashback|cashpoints)\b",line,re.I) and re.search(r"\d",line) and len(line)<=300 and not line.endswith("?"):
             payload.setdefault("reward_notes",[]).append(line)
-        if re.search(r"\b(?:salary|salaried|self.employed|years of age|annual income|registered GST)\b",line,re.I) and len(line)<=300 and not line.endswith("?"):
+        if re.search(r"\b(?:minimum salary|monthly salary|salaried individual|self.employed individual|years of age|annual income|registered GST)\b",line,re.I) and len(line)<=300 and not line.endswith("?"):
             payload.setdefault("eligibility_notes",[]).append(line)
         if re.search(r"\b(?:discount|off)\b",line,re.I) and re.search(r"\b(?:Amazon|Flipkart|Swiggy|Zomato|EazyDiner|PVR|INOX|BookMyShow|MakeMyTrip|PayEazy)\b",line,re.I) and re.search(r"\d",line) and len(line)<=350 and not line.endswith("?"):
             offer=dict(description=line,source_url=source)

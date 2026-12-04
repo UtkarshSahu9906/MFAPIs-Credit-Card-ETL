@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/weekly.yml']
+    paths: ['.github/workflows/weekly.yml', 'pipeline/**', 'extractors/catalog_rules.py', 'config/products.json']
 permissions:
   contents: read
   actions: read

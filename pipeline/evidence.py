@@ -78,7 +78,7 @@ def document(body, pdf=False, source=None, links=None):
             return "\n".join(page.extract_text() or "" for page in doc.pages).splitlines()
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(body, "html.parser")
-    for tag in soup.select("script, style, nav, header, footer, aside, form"):
+    for tag in soup.select('script, style, nav, header, footer, aside, form, [class*="cardListing__"]'):
         tag.decompose()
     region = soup.select_one("main") or soup.body or soup
     if links is not None and source:

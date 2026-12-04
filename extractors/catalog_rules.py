@@ -17,9 +17,10 @@ def hsbc_eligibility(lines):
 
 def sbi_cashback_table(lines, url):
     rewards = []
-    for raw in lines:
-        line = raw.strip().strip("|").strip()
-        fields = re.fullmatch(r"(Online|Offline\s*\(POS at Merchant Outlets\))\s*[| ]\s*(\d+)%\s*[| ]\s*(?:₹|Rs\.?|INR)?\s*([\d,]+)",line,re.I)
-        if fields and float(fields[2]) <= 100:
-            rewards.append(dict(reward_type="cashback",reward_unit="percent",reward_rate=float(fields[2]),spend_category=fields[1],monthly_cap=None,statement_cycle_cap=float(fields[3].replace(",","")),exclusions=None,evidence=raw,source_url=url))
+    text = " ".join(lines).replace("|"," ")
+    pattern = r"\b(Online|Offline(?:\s*\(POS at Merchant Outlets\))?)\s+(\d+)\s*%\s+(?:[₹\x60]|Rs\.?|INR)?\s*([\d,]+)"
+    for fields in re.finditer(pattern,text,re.I):
+        rate = int(fields[2])
+        if rate <= 100:
+            rewards.append(dict(reward_type="cashback",reward_unit="percent",reward_rate=rate,spend_category=fields[1],monthly_cap=None,statement_cycle_cap=float(fields[3].replace(",","")),exclusions=None,evidence=fields[0],source_url=url))
     return rewards

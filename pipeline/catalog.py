@@ -212,12 +212,19 @@ def execute(store, products, output, sample=False):
     from collections import defaultdict
     coverage = defaultdict(int)
     completeness = Counter()
+    field_gaps = []
+    tracked = ("joining_fee","annual_fee","minimum_monthly_salary","minimum_annual_income","eligibility_rules","benefits","rewards","reward_notes","eligibility_notes","merchant_offers","application_links","terms_links","terms","fee_schedule")
     for row in dataset:
+        missing = []
         coverage[row["issuer"]] += 1
-        for field in ("joining_fee","annual_fee","minimum_monthly_salary","minimum_annual_income","eligibility_rules","benefits","rewards","reward_notes","eligibility_notes","merchant_offers","application_links","terms_links","terms","fee_schedule"):
+        for field in tracked:
             value = row.get(field)
             if value is not None and value != []:
                 completeness[field] += 1
+            else:
+                missing.append(field)
+        field_gaps.append(dict(card_name=row["card_name"],issuer=row["issuer"],source_url=row["source_url"],missing_fields=missing))
+    (output/"field-gaps.json").write_text(json.dumps(field_gaps,indent=2))
     quality = dict(record_count=len(dataset),issuer_counts=dict(coverage),populated_fields=dict(completeness),run_counts=report["counts"])
     (output/"quality.json").write_text(encode(quality))
     print("Coverage",encode(quality),flush=True)

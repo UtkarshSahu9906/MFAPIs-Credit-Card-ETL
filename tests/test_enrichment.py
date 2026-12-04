@@ -15,3 +15,18 @@ class EvidenceTests(unittest.TestCase):
         payload,_=parse(lines)
         enrich(payload,lines,"https://example.org/card")
         self.assertEqual((payload["joining_fee"],payload["annual_fee"]),(0,0))
+
+    def test_income_bands_and_capped_points(self):
+        lines=["A salaried individual with a monthly income of ₹20,000",
+               "Self-employed individual with an annual income of ₹2,40,000",
+               "Earn up to 8 reward points on every Rs. 150 spent"]
+        payload,_=parse(lines)
+        enrich(payload,lines,"https://example.org/card")
+        self.assertEqual(payload["eligibility_rules"][0]["minimum_monthly_salary"],20000)
+        self.assertEqual(payload["eligibility_rules"][1]["minimum_annual_income"],240000)
+        self.assertTrue(payload["rewards"][0]["rate_is_maximum"])
+
+    def test_pdf_cashback_currency_glyph(self):
+        from extractors.catalog_rules import sbi_cashback_table
+        rules=sbi_cashback_table(["Online 5% "+chr(96)+"2,000","Offline","(POS at Merchant Outlets)","1%",chr(96)+"2,000"],"https://example.org/terms.pdf")
+        self.assertEqual([(r["reward_rate"],r["statement_cycle_cap"]) for r in rules],[(5,2000),(1,2000)])
