@@ -160,12 +160,26 @@ def execute(store, products, output, sample=False):
         except Exception as exc:
             event.update(result="failed",error=str(exc))
         events.append(event)
+        if not sample:
+            print(encode(event),flush=True)
     report = dict(run_id=run_id, started_at=started, finished_at=now(), mode="mapped_excerpt" if sample else "live",
                   counts=dict(Counter(e["result"] for e in events)), events=events)
     with store.transaction():
         store.sql("INSERT INTO mf_runs VALUES (?,?,?)",(run_id,started,encode(report)))
     (output/(run_id+".json")).write_text(encode(report))
     dataset = store.export()
+    from collections import defaultdict
+    coverage = defaultdict(int)
+    completeness = Counter()
+    for row in dataset:
+        coverage[row["issuer"]] += 1
+        for field in ("joining_fee","annual_fee","minimum_monthly_salary","minimum_annual_income","eligibility_rules","benefits","rewards","merchant_offers"):
+            value = row.get(field)
+            if value is not None and value != []:
+                completeness[field] += 1
+    quality = dict(record_count=len(dataset),issuer_counts=dict(coverage),populated_fields=dict(completeness),run_counts=report["counts"])
+    (output/"quality.json").write_text(encode(quality))
+    print("Coverage",encode(quality),flush=True)
     (output/"cards.json").write_text(json.dumps(dataset,default=str,ensure_ascii=False,indent=2))
     return report
 

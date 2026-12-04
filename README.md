@@ -1,6 +1,6 @@
 # MFAPIs credit card ETL
 
-The catalog tracks 52 identified products at the ten issuers in the assignment. Each product has an official page in `config/products.json`. A mapped product is distinct from a successful live extraction. The original HDFC, ICICI, Axis, SBI and IDFC modules remain available. The new entry point uses one configurable product-page collector and issuer-specific rules for HSBC income bands and SBI cashback terms.
+The catalog tracks 66 identified products at the ten issuers in the assignment. Each product has an official page in `config/products.json`. A mapped product is distinct from a successful live extraction. The original HDFC, ICICI, Axis, SBI and IDFC modules remain available. The new entry point uses one configurable product-page collector and issuer-specific rules for HSBC income bands and SBI cashback terms.
 
 ## Install and run
 
