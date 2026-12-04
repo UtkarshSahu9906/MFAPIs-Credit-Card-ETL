@@ -1,0 +1,42 @@
+name: Catalog acceptance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:test@localhost/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: TEST_POSTGRES=1 python -m unittest discover -s tests
+      - name: Replay the sample twice in a separate database
+        run: |
+          psql "$DATABASE_URL" -c 'CREATE DATABASE mfapis_sample'
+          export DATABASE_URL=postgresql://postgres:test@localhost/mfapis_sample
+          python main.py --sample
+          python main.py --sample
+      - name: Collect official product pages into a fresh database
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        timeout-minutes: 45
+        run: |
+          psql "$DATABASE_URL" -c 'CREATE DATABASE mfapis_live'
+          DATABASE_URL=postgresql://postgres:test@localhost/mfapis_live python -m pipeline.coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-execution
+          path: |
+            artifacts/
+            live/

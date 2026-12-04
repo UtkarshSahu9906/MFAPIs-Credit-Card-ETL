@@ -1,0 +1,2 @@
+# Install on the ETL host with crontab. .env contains an exported DATABASE_URL.
+15 2 * * 1 cd /opt/mfapis && set -a && . ./.env && set +a && flock -n /opt/mfapis/run.lock .venv/bin/python main.py --output artifacts >> etl.log 2>&1
