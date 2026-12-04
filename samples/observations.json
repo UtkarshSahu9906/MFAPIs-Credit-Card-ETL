@@ -1,0 +1,465 @@
+[
+  {
+    "issuer": "American Express",
+    "card_name": "Platinum Travel Credit Card",
+    "source_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Ananta Credit Card",
+    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ananta-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "AU CA Metal Credit Card",
+    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ca-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "AU CS Credit Card",
+    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/au-cs-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Laksya Credit Card",
+    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/laksya-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Traverse Credit card",
+    "source_url": "https://www.au.bank.in/premium-banking/credit-cards/traverse-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Zenith+ Credit Card",
+    "source_url": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Airtel Axis Bank Credit Card",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee: ₹3000"
+    ]
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Axis Bank Horizon Credit Card",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee: ₹10,000"
+    ]
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Axis Bank Magnus Credit Card",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Axis Bank Rewards Credit Card",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee | ₹1,000"
+    ]
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Flipkart Axis Bank Credit Cards",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee | ₹500"
+    ]
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Select Credit Card",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee: ₹0"
+    ]
+  },
+  {
+    "issuer": "HDFC Bank",
+    "card_name": "BizBlack Metal Edition Credit Card",
+    "source_url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HDFC Bank",
+    "card_name": "BizFirst Credit Card",
+    "source_url": "https://www.hdfc.bank.in/business-credit-cards/biz-first-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HDFC Bank",
+    "card_name": "BizGrow Credit Card",
+    "source_url": "https://www.hdfc.bank.in/business-credit-cards/biz-grow-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HDFC Bank",
+    "card_name": "BizPower Credit Card",
+    "source_url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HDFC Bank",
+    "card_name": "Flipkart Wholesale HDFC Bank Credit Card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/flipkart-wholesale-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HDFC Bank",
+    "card_name": "HDFC Bank UPI Rupay Biz Credit Card",
+    "source_url": "https://www.hdfc.bank.in/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HSBC",
+    "card_name": "HSBC Taj Credit Card",
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/taj/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HSBC",
+    "card_name": "Live+ Card",
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "minimum income of INR600,000 per year for salaried individuals or INR12,00,000 per year for self-employed individuals"
+    ]
+  },
+  {
+    "issuer": "HSBC",
+    "card_name": "RuPay Cashback Card",
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/rupay-cashback-credit-card/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HSBC",
+    "card_name": "RuPay Platinum Card",
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/rupay-platinum-credit-card/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HSBC",
+    "card_name": "TravelOne Credit Card",
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/travelone/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "HSBC",
+    "card_name": "Visa Platinum Card",
+    "source_url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee INR0"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Adani One Platinum Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee- ₹750 + GST"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Adani One Signature Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee- ₹5,000 + Goods and Services Tax (GST)"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Coral",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee- ₹500 + Goods and Services Tax (GST)"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Emeralde Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee- ₹12,000 + GST"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Rubyx",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee- ₹3,000 + GST"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Sapphiro",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee- ₹6,500 + GST"
+    ]
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "Ashva Credit Card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "* - Annual Fee ₹2,999 + GST"
+    ]
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "Business Max Credit Card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/business-max-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "Business Multiplier Credit Card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/business-multiplier-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "* Joining Fee: ₹1,000+GST"
+    ]
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "Gaj: Credit Card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/gaj",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fees: ₹2,999 + GST"
+    ]
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "Mayura Credit Card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/mayura",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "* - Annual Fee ₹5,999 + GST"
+    ]
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "Quantum+ Credit Card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/quantum-plus-credit-card",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "card_name": "EazyDiner Credit Card",
+    "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee: INR 2,999"
+    ]
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "card_name": "Legend Credit Card",
+    "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "card_name": "Nexxt Credit Card",
+    "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/nexxt-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "card_name": "Pinnacle Credit Card",
+    "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pinnacle-world-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "card_name": "Platinum RuPay Credit Card",
+    "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "card_name": "Tiger Credit Card",
+    "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "Air+ Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "Indigo Kotak Premium Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "Kotak Cashback+ Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee | ₹ 750"
+    ]
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "League Platinum Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "PVR Inox Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining fee | ₹ 0"
+    ]
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "Solitaire Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [
+      "Joining Fee | Nil"
+    ]
+  },
+  {
+    "issuer": "SBI Card",
+    "card_name": "Cashback SBI Card",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": [],
+    "terms_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+    "terms_excerpt": [
+      "Online | 5% | ₹2,000",
+      "Offline (POS at Merchant Outlets) | 1% | ₹2,000"
+    ]
+  },
+  {
+    "issuer": "SBI Card",
+    "card_name": "SimplyCLICK SBI Card",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  },
+  {
+    "issuer": "SBI Card",
+    "card_name": "SimplySAVE SBI Card",
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+    "observed_at": "2026-12-04T14:05:00Z",
+    "source_type": "mapped_excerpt",
+    "evidence": []
+  }
+]

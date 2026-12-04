@@ -24,3 +24,8 @@ output.txt
 # Testing
 .pytest_cache/
 .coverage
+
+
+artifacts/
+*.sqlite
+run.lock
