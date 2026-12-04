@@ -83,7 +83,8 @@ def document(body, pdf=False):
     region = soup.select_one("main") or soup.body or soup
     for row in region.select("tr"):
         row.replace_with(" | ".join(cell.get_text(" ", strip=True) for cell in row.select("th, td"))+"\n")
-    return list(region.stripped_strings)
+    title = soup.title.get_text(" ",strip=True) if soup.title else ""
+    return [title, *region.stripped_strings]
 
 
 class Collector:

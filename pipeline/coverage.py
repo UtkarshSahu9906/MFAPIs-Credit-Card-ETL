@@ -11,6 +11,11 @@ def main():
         samples = json.loads((ROOT/"samples/observations.json").read_text())
         live = execute(store,products,Path("live"))
         failures = {e["source_url"] for e in live["events"] if e["result"]=="failed"}
+        # A page with no parsable facts supplies no current claim. Keep its
+        # review item open while publishing the independently dated excerpt.
+        failures.update(e["source_url"] for e in live["events"]
+                        if e["result"]=="flagged" and "no supported product facts" in e["issues"]
+                        and all(i in {"no supported product facts","product identity requires review","cashback PDF layout requires review"} for i in e["issues"]))
         accepted = {r["source_url"] for r in store.export()}
         mapped = [s for s in samples if s["source_url"] in failures-accepted
                   and (s["evidence"] or s.get("terms_excerpt"))]

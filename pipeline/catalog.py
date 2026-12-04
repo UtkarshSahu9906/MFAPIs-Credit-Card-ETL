@@ -133,7 +133,7 @@ def execute(store, products, output, sample=False):
                 stamp = now()
                 tokens = re.findall(r"[a-z0-9]+",source["card_name"].lower())
                 distinctive = [t for t in tokens if t not in {"credit","bank","card","cards"}]
-                if not any(all(t in line.lower() for t in distinctive) for line in lines):
+                if not any(all(t in re.sub(r"[^a-z0-9]","",line.lower()) for t in distinctive) for line in lines):
                     issues.append("product identity requires review")
             payload, warnings = parse(lines)
             if source["issuer"] == "HSBC":
