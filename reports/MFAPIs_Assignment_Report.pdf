@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2358 >>
+stream
+BT /B 11 Tf 46 748 Td (MFAPIs | Internship assignment) Tj ET
+BT /B 23 Tf 46 710 Td (Indian credit card data pipeline) Tj ET
+BT /R 11 Tf 46 684 Td (Verification report   /   Utkarsh Sahu   /   4 December 2026) Tj ET
+BT /B 15 Tf 46 642 Td (Execution results) Tj ET
+BT /R 11 Tf 46 617 Td (66 official product pages checked; 66 unique cards exported across 10 issuers.) Tj ET
+BT /R 11 Tf 46 597 Td (Live results: 66 inserted, 0 flagged, 0 retrieval failures.) Tj ET
+BT /R 11 Tf 46 577 Td (The combined export labels dated official-source fallback records separately.) Tj ET
+BT /B 15 Tf 46 537 Td (Field coverage) Tj ET
+BT /R 11 Tf 46 511 Td (Joining fee) Tj ET
+BT /R 11 Tf 336 511 Td (45 of 66) Tj ET
+BT /R 11 Tf 46 492 Td (Annual fee) Tj ET
+BT /R 11 Tf 336 492 Td (44 of 66) Tj ET
+BT /R 11 Tf 46 473 Td (Structured reward rules) Tj ET
+BT /R 11 Tf 336 473 Td (33 of 66) Tj ET
+BT /R 11 Tf 46 454 Td (Employment-specific eligibility rules) Tj ET
+BT /R 11 Tf 336 454 Td (12 of 66) Tj ET
+BT /R 11 Tf 46 435 Td (Benefits) Tj ET
+BT /R 11 Tf 336 435 Td (60 of 66) Tj ET
+BT /R 11 Tf 46 416 Td (Merchant offers) Tj ET
+BT /R 11 Tf 336 416 Td (34 of 66) Tj ET
+BT /R 11 Tf 46 397 Td (Application links) Tj ET
+BT /R 11 Tf 336 397 Td (48 of 66) Tj ET
+BT /R 11 Tf 46 378 Td (Terms links) Tj ET
+BT /R 11 Tf 336 378 Td (40 of 66) Tj ET
+BT /B 15 Tf 46 328 Td (Operation and verification) Tj ET
+BT /R 10 Tf 46 302 Td (The weekly refresh is configured in GitHub Actions for Mondays at 02:15 IST.) Tj ET
+BT /R 10 Tf 46 283 Td (PostgreSQL restores the previous successful checkpoint before collecting fresh data.) Tj ET
+BT /R 10 Tf 46 264 Td (A second database restore verifies each new backup. Updated terms enter manual review.) Tj ET
+BT /R 10 Tf 46 245 Td (HTML/PDF, fee-change review, incremental loading and enrichment tests passed.) Tj ET
+BT /R 10 Tf 46 226 Td (Each run exports source records, execution logs, raw documents and a per-card gap list.) Tj ET
+BT /R 10 Tf 46 207 Td (Missing values represent unavailable or unparsed evidence. They do not imply zero fees.) Tj ET
+BT /B 15 Tf 46 161 Td (Evidence) Tj ET
+BT /R 10 Tf 46 137 Td (Repository: github.com/UtkarshSahu9906/MFAPIs-Credit-Card-ETL) Tj ET
+BT /R 10 Tf 46 117 Td (GitHub Actions acceptance run: 47371512401) Tj ET
+BT /R 10 Tf 46 97 Td (Artifacts: live/combined/cards.json, quality.json and field-gaps.json.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000249 00000 n 
+0000000319 00000 n 
+0000000394 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2804
+%%EOF
