@@ -71,7 +71,7 @@ def parse(lines):
     return dict(**fields, rewards=rewards, benefits=benefits, merchant_offers=offers, evidence=evidence), sorted(set(issues))
 
 
-def document(body, pdf=False):
+def document(body, pdf=False, source=None, links=None):
     if pdf:
         import pdfplumber
         with pdfplumber.open(io.BytesIO(body)) as doc:
@@ -81,6 +81,9 @@ def document(body, pdf=False):
     for tag in soup.select("script, style, nav, header, footer, aside, form"):
         tag.decompose()
     region = soup.select_one("main") or soup.body or soup
+    if links is not None and source:
+        from pipeline.enrichment import product_links
+        links.update(product_links(region,source))
     for row in region.select("tr"):
         row.replace_with(" | ".join(cell.get_text(" ", strip=True) for cell in row.select("th, td"))+"\n")
     title = soup.title.get_text(" ",strip=True) if soup.title else ""
@@ -95,6 +98,7 @@ class Collector:
         retry = Retry(total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
         self.rules = {}
+        self.links = {}
 
     def fetch(self, url, redirects=0):
         host = urlsplit(url)
@@ -132,4 +136,5 @@ class Collector:
         self.archive.mkdir(parents=True, exist_ok=True)
         path = self.archive / (digest + (".pdf" if pdf else ".html"))
         path.write_bytes(body)
-        return document(body, pdf), digest, "pdf" if pdf else "html"
+        self.links = {}
+        return document(body, pdf, url, self.links), digest, "pdf" if pdf else "html"

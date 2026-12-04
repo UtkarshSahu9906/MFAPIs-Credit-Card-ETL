@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from extractors.catalog_rules import hsbc_eligibility, sbi_cashback_table
+from pipeline.enrichment import enrich
 from pipeline.evidence import Collector, parse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,8 +137,36 @@ def execute(store, products, output, sample=False):
                 if not any(all(t in re.sub(r"[^a-z0-9]","",line.lower()) for t in distinctive) for line in lines):
                     issues.append("product identity requires review")
             payload, warnings = parse(lines)
+            if sample and source.get("mapped_fee_row"):
+                row = source["mapped_fee_row"]
+                for field, column in (("annual_fee","renewal"),("joining_fee","first_year")):
+                    if payload[field] not in (None,row[column]):
+                        issues.append("conflicting "+field)
+                    else:
+                        payload[field]=row[column]
+                        payload["evidence"].setdefault(field,[]).append(row["row"])
+                        payload.setdefault("field_sources",{})[field]=row["source_url"]
+            if not sample:
+                warnings.extend(enrich(payload,lines,source["source_url"]))
+                payload.update(collector.links)
             if source["issuer"] == "HSBC":
                 payload["eligibility_rules"] = hsbc_eligibility(lines)
+            if not sample and source.get("fee_schedule"):
+                url = source["fee_schedule"]
+                fee_lines, fee_hash, fee_kind = collector.fetch(url)
+                for row in fee_lines:
+                    hit = re.match(re.escape(source["card_name"])+r"\s+([\d,]+)\s+([\d,]+)(?:\s|$)",row.strip(),re.I)
+                    if hit:
+                        for field, amount in zip(("joining_fee","annual_fee"),hit.groups()):
+                            amount = int(amount.replace(",",""))
+                            if payload[field] not in (None,amount):
+                                issues.append("conflicting "+field)
+                            else:
+                                payload[field]=amount
+                                payload["evidence"].setdefault(field,[]).append(row)
+                                payload.setdefault("field_sources",{})[field]=url
+                        payload["fee_schedule"]=dict(source_url=url,content_hash=fee_hash,source_type=fee_kind)
+                        break
             if source.get("terms_url"):
                 if sample:
                     terms = source["terms_excerpt"]
@@ -160,7 +189,7 @@ def execute(store, products, output, sample=False):
                             payload.setdefault("field_sources",{})[field] = source["terms_url"]
                 rules = sbi_cashback_table(terms,source["terms_url"]) if source["issuer"] == "SBI Card" else []
                 payload["rewards"].extend(rules)
-                if source["issuer"] == "SBI Card" and not rules:
+                if source["issuer"] == "SBI Card" and not rules and not payload.get("fee_schedule"):
                     issues.append("cashback PDF layout requires review")
             if not sample and not any((payload["evidence"],payload["benefits"],payload["rewards"],payload.get("eligibility_rules"))):
                 issues.append("no supported product facts")
@@ -185,7 +214,7 @@ def execute(store, products, output, sample=False):
     completeness = Counter()
     for row in dataset:
         coverage[row["issuer"]] += 1
-        for field in ("joining_fee","annual_fee","minimum_monthly_salary","minimum_annual_income","eligibility_rules","benefits","rewards","merchant_offers"):
+        for field in ("joining_fee","annual_fee","minimum_monthly_salary","minimum_annual_income","eligibility_rules","benefits","rewards","reward_notes","eligibility_notes","merchant_offers","application_links","terms_links","terms","fee_schedule"):
             value = row.get(field)
             if value is not None and value != []:
                 completeness[field] += 1

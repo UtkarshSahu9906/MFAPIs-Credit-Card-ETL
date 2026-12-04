@@ -309,17 +309,20 @@
     "issuer": "SBI Card",
     "card_name": "Cashback SBI Card",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
-    "terms_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf"
+    "terms_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
   },
   {
     "issuer": "SBI Card",
     "card_name": "SimplyCLICK SBI Card",
-    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html"
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
   },
   {
     "issuer": "SBI Card",
     "card_name": "SimplySAVE SBI Card",
-    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html"
+    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
   },
   {
     "issuer": "American Express",

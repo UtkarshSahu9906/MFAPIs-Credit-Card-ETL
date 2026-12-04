@@ -444,7 +444,14 @@
     "terms_excerpt": [
       "Online | 5% | ₹2,000",
       "Offline (POS at Merchant Outlets) | 1% | ₹2,000"
-    ]
+    ],
+    "mapped_fee_row": {
+      "source_url": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+      "first_year": 999,
+      "renewal": 999,
+      "row": "Cashback SBI Card | 999 | 999",
+      "checked_at": "2026-12-04"
+    }
   },
   {
     "issuer": "SBI Card",
@@ -452,7 +459,14 @@
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
     "observed_at": "2026-12-04T14:05:00Z",
     "source_type": "mapped_excerpt",
-    "evidence": []
+    "evidence": [],
+    "mapped_fee_row": {
+      "source_url": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+      "first_year": 499,
+      "renewal": 499,
+      "row": "SimplyCLICK SBI Card | 499 | 499",
+      "checked_at": "2026-12-04"
+    }
   },
   {
     "issuer": "SBI Card",
@@ -460,6 +474,13 @@
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
     "observed_at": "2026-12-04T14:05:00Z",
     "source_type": "mapped_excerpt",
-    "evidence": []
+    "evidence": [],
+    "mapped_fee_row": {
+      "source_url": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+      "first_year": 499,
+      "renewal": 499,
+      "row": "SimplySAVE SBI Card | 499 | 499",
+      "checked_at": "2026-12-04"
+    }
   }
 ]

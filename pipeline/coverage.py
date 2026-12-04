@@ -18,7 +18,7 @@ def main():
                         and all(i in {"no supported product facts","product identity requires review","cashback PDF layout requires review"} for i in e["issues"]))
         accepted = {r["source_url"] for r in store.export()}
         mapped = [s for s in samples if s["source_url"] in failures-accepted
-                  and (s["evidence"] or s.get("terms_excerpt"))]
+                  and (s["evidence"] or s.get("terms_excerpt") or s.get("mapped_fee_row"))]
         combined = Path("live/combined")
         execute(store,mapped,combined,True)
         quality = json.loads((combined/"quality.json").read_text())
