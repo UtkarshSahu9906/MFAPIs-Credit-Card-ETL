@@ -153,7 +153,7 @@ def execute(store, products, output, sample=False):
             if not sample and source["card_name"] == "Gaj: Credit Card":
                 # The FAQ names the product and specifies the year the annual fee starts.
                 for line in lines:
-                    match = re.fullmatch(r"The Gaj: Credit Card comes with a Joining Fee of ₹([\d,]+) \+ GST and an Annual Fee \(applicable from second card anniversary year\) of ₹([\d,]+) \+ GST[.]?", " ".join(line.split()), re.I)
+                    match = re.match(r"The Gaj: Credit Card comes with a Joining Fee of ₹([\d,]+) \+ GST and an Annual Fee \(applicable from second card anniversary year\) of ₹([\d,]+) \+ GST(?:[.]|$)", " ".join(line.split()), re.I)
                     if match:
                         for key, value in zip(("joining_fee","annual_fee"),match.groups()):
                             payload[key] = float(value.replace(",",""))
