@@ -1,8 +1,4 @@
-requests
-beautifulsoup4
-pandas
-pdfplumber
-sqlalchemy
-psycopg[binary]
-python-dotenv
-apscheduler
+requests==2.32.5
+beautifulsoup4==4.14.3
+pdfplumber==0.11.8
+psycopg[binary]==3.2.13

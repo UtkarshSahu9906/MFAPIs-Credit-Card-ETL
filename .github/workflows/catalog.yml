@@ -24,11 +24,21 @@ jobs:
       - name: Replay the sample twice in a separate database
         run: |
           psql "$DATABASE_URL" -c 'CREATE DATABASE mfapis_sample'
+          export MFAPIS_FIXTURE_DB=1
           export DATABASE_URL=postgresql://postgres:test@localhost/mfapis_sample
           python main.py --sample
           python main.py --sample
+      - name: Verify backup and restore after approval
+        run: |
+          pg_dump "$DATABASE_URL" -Fc -f /tmp/test.dump
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'CREATE DATABASE mfapis_restore'
+          export RESTORE_URL=postgresql://postgres:test@localhost/mfapis_restore
+          pg_restore -d "$RESTORE_URL" --exit-on-error --no-owner /tmp/test.dump
+          for table in mf_cards mf_history mf_documents schema_migrations; do
+            diff <(psql "$DATABASE_URL" -Atc "SELECT row_to_json(t)::text FROM $table t ORDER BY 1") <(psql "$RESTORE_URL" -Atc "SELECT row_to_json(t)::text FROM $table t ORDER BY 1")
+          done
       - name: Collect official product pages into a fresh database
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         timeout-minutes: 45
         run: |
           psql "$DATABASE_URL" -c 'CREATE DATABASE mfapis_live'

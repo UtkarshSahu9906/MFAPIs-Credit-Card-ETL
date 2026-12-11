@@ -16,37 +16,23 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: test
-        ports: ['5432:5432']
-        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://postgres:test@localhost/postgres
-      GH_TOKEN: ${{ github.token }}
+      DATABASE_URL: ${{ secrets.MFAPIS_DATABASE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - name: Restore last successful main-branch checkpoint
+      - name: Refresh persistent catalog
         run: |
-          previous=$(gh run list --workflow weekly.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -n "$previous" ]; then
-            gh run download "$previous" -n postgres-checkpoint -D checkpoint
-            docker exec -i "${{ job.services.postgres.id }}" pg_restore -U postgres --exit-on-error --no-owner --no-acl -d postgres < checkpoint/catalog.dump
-          fi
-      - run: python -m pipeline.coverage
-      - name: Check database backup by restoring it
+          test -n "$DATABASE_URL"
+          python -m pipeline.coverage
+      - name: Back up the persistent catalog
+        if: always()
         run: |
           mkdir -p checkpoint
-          docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres -Fc postgres > checkpoint/catalog.dump
-          psql "$DATABASE_URL" -c 'CREATE DATABASE restore_test'
-          docker exec -i "${{ job.services.postgres.id }}" pg_restore -U postgres --exit-on-error --no-owner --no-acl -d restore_test < checkpoint/catalog.dump
-          test "$(psql -At "$DATABASE_URL" -c 'select count(*) from mf_history')" = "$(psql -At postgresql://postgres:test@localhost/restore_test -c 'select count(*) from mf_history')"
+          docker run --rm -e DATABASE_URL postgres:18 sh -c 'pg_dump -Fc "$DATABASE_URL"' > checkpoint/catalog.dump
       - uses: actions/upload-artifact@v4
         with:
           name: postgres-checkpoint
