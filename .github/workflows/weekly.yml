@@ -32,7 +32,9 @@ jobs:
         if: always()
         run: |
           mkdir -p checkpoint
-          docker run --rm -e DATABASE_URL postgres:18 sh -c 'pg_dump -Fc "$DATABASE_URL"' > checkpoint/catalog.dump
+          version=$(psql "$DATABASE_URL" -Atc "SHOW server_version_num")
+          major=$((version / 10000))
+          docker run --rm -e DATABASE_URL "postgres:$major" sh -c 'pg_dump -Fc "$DATABASE_URL"' > checkpoint/catalog.dump
       - uses: actions/upload-artifact@v4
         with:
           name: postgres-checkpoint

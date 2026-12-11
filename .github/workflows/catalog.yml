@@ -30,10 +30,10 @@ jobs:
           python main.py --sample
       - name: Verify backup and restore after approval
         run: |
-          pg_dump "$DATABASE_URL" -Fc -f /tmp/test.dump
+          docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres -Fc postgres > /tmp/test.dump
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'CREATE DATABASE mfapis_restore'
           export RESTORE_URL=postgresql://postgres:test@localhost/mfapis_restore
-          pg_restore -d "$RESTORE_URL" --exit-on-error --no-owner /tmp/test.dump
+          docker exec -i "${{ job.services.postgres.id }}" pg_restore -U postgres -d mfapis_restore --exit-on-error --no-owner < /tmp/test.dump
           for table in mf_cards mf_history mf_documents schema_migrations; do
             diff <(psql "$DATABASE_URL" -Atc "SELECT row_to_json(t)::text FROM $table t ORDER BY 1") <(psql "$RESTORE_URL" -Atc "SELECT row_to_json(t)::text FROM $table t ORDER BY 1")
           done
