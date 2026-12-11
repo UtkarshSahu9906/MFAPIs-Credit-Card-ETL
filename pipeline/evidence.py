@@ -35,7 +35,7 @@ def parse(lines):
 
     for raw in dict.fromkeys(lines):
         line = " ".join(raw.strip(" *-").split())
-        if re.search(r"(?:salary|income|fee)s?\s*[:|]?\s*(?:(?:INR|Rs\.?|₹)\s*)?-\s*\d", line, re.I):
+        if re.search(r"(?:salary|income|fee)s?\s*(?:[:|]\s*(?:(?:INR|Rs\.?|₹)\s*)?|(?:INR|Rs\.?|₹)\s*)-\d", line, re.I):
             issues.append("negative salary or fee")
         fee = FEE.fullmatch(line)
         if fee:
@@ -99,7 +99,8 @@ def document(body, pdf=False, source=None, links=None):
 
 
 class Collector:
-    def __init__(self, archive):
+    def __init__(self, archive, persist=None):
+        self.persist = persist
         self.archive = Path(archive)
         self.session = Session()
         self.session.headers.update({"User-Agent": AGENT})
@@ -144,5 +145,7 @@ class Collector:
         self.archive.mkdir(parents=True, exist_ok=True)
         path = self.archive / (digest + (".pdf" if pdf else ".html"))
         path.write_bytes(body)
+        if self.persist:
+            self.persist(digest, "pdf" if pdf else "html", body)
         self.links = {}
         return document(body, pdf, url, self.links), digest, "pdf" if pdf else "html"

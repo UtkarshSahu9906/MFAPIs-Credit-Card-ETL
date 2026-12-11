@@ -1,6 +1,6 @@
 # MFAPIs credit card ETL
 
-The catalog tracks 66 identified products at the ten issuers in the assignment. Each product has an official page in `config/products.json`. A mapped product is distinct from a successful live extraction. The original HDFC, ICICI, Axis, SBI and IDFC modules remain available. The new entry point uses one configurable product-page collector and issuer-specific rules for HSBC income bands and SBI cashback terms.
+The catalog tracks 66 identified products at the ten issuers in the assignment. Each product has an official page in `config/products.json`. A mapped product is distinct from a successful live extraction. Historical per-bank implementations are under legacy/. The new entry point uses one configurable product-page collector and issuer-specific rules for HSBC income bands and SBI cashback terms.
 
 ## Install and run
 
@@ -32,7 +32,7 @@ Use a separate database for demonstration and live data. The sample contains map
 
 ## Scheduling, monitoring and review
 
-On a persistent Linux host use the provided weekly crontab in `deploy/mfapis.cron`. Adjust its absolute path. Keep PostgreSQL and the archive on persistent volumes. Back up both together. Live collection checks robots.txt, retries transient HTTP failures, archives HTML/PDF by SHA-256 and records per-source outcomes. Failed fetches leave existing data intact. Inspect run reports, mf_runs and mf_history for failures, conflicts and stale observations. Each product is committed separately and PostgreSQL writers serialize by card ID. Review records have a candidate payload, exact evidence, URL, timestamp and version. The confidence field is a coarse completeness heuristic across four field groups.
+On a persistent Linux host use the provided weekly crontab in `deploy/mfapis.cron`. Adjust its absolute path. Keep PostgreSQL and the archive on persistent volumes. Back up both together. Live collection checks robots.txt, retries transient HTTP failures, archives HTML/PDF by SHA-256 and records per-source outcomes. Failed fetches leave existing data intact. Inspect run reports, mf_runs and mf_history for failures, conflicts and stale observations. Each product is committed separately and PostgreSQL writers serialize by card ID. Review records have a candidate payload, exact evidence, URL, timestamp and version. The export labels the four-group coverage metric completeness.
 
 ```sql
 SELECT observation_id,source_url,issues,candidate
@@ -41,14 +41,18 @@ SELECT card_name,last_verified_at FROM mf_cards
 WHERE last_verified_at < now() - interval '90 days';
 ```
 
-Compare the candidate with archived source material. Use the observation UUID with `python main.py --review UUID --decision approve` or `--decision reject`. Approval requires the same baseline version and a change-only flag. For blocking validation errors, fix the mapping or parser and rerun. Preserve distinct eligibility bands and statement-cycle caps. Review product-specific exclusions in linked terms before using partial records for financial decisions.
+Compare the candidate with archived source material. Use the observation UUID with `python main.py --review UUID --decision approve` or `--decision reject`. Approval checks the current version. For conflicting parsed values, supply an evidence-backed selection such as `--choices '{"annual_fee":500}'`. For blocking validation errors, fix the mapping or parser and rerun. Preserve distinct eligibility bands and statement-cycle caps. Review product-specific exclusions in linked terms before using partial records for financial decisions.
 
 ## Verification and maintenance
 
 The acceptance workflow installs parser dependencies, starts temporary PostgreSQL, runs HTML/PDF and review tests, and replays the sample twice. Push and manual runs also attempt live retrieval against a fresh database and upload execution artifacts. Issuer access restrictions and changed layouts can produce failed or flagged results. A successful sample replay does not establish current source availability. For a renamed product, reconcile the catalog key before loading. Review changed redirects and fee conditions against the official product page. Sample data older than 90 days is flagged by design.
 
-## Combined coverage report
+## Weekly refresh and deployment
 
-Run `python -m pipeline.coverage` to collect all live pages. For failed URLs or pages with no parsable facts and no accepted record, this command imports a dated official-source excerpt only when it contains captured facts. The export labels these rows `mapped_partial`. The live report still counts the original fetch failure. Stale excerpts go to review. The GitHub coverage job checks for at least 50 loaded cards across ten issuers in the combined export. Inspect `live/quality.json` for live-only coverage and `live/combined/quality.json` for the combined breakdown. Archived raw documents, machine-readable data, and both reports are downloadable from the run artifact. 
+Set the GitHub Actions secret `MFAPIS_DATABASE_URL` to a persistent PostgreSQL database. Use the same connection in the operator shell as `DATABASE_URL` for reviews. Configure TLS, restrict network access and schedule database backups on the host. Choose either the Monday workflow or host cron. Workflow dumps are secondary backups. Test recovery into a separate empty database with `pg_restore --exit-on-error --no-owner -d restore_test catalog.dump`.
 
-The Weekly issuer refresh workflow runs Mondays at 02:15 India time on main. Each refresh restores the last successful PostgreSQL checkpoint and verifies the new dump by restoring it to another database. A missing prior artifact stops the run. Checkpoints are retained for 90 days. The weekly-execution artifact includes card records, field counts, review events and raw documents. Product application and terms links are collected from issuer-hosted anchors. Reward and eligibility notes retain original wording when a numeric rule cannot be normalized safely.
+Newly fetched source bytes are stored by SHA-256 in `mf_documents` in PostgreSQL. The history content hash identifies the primary document. Terms and fee schedules retain their own hashes. Include the document table in backups. Historical artifact-only bytes require a separate import from retained archives.
+
+Production coverage uses live issuer sources. Previous fixture-only rows are excluded from live exports until confirmed. Use a separate fixture database for demonstrations. A changed critical value keeps the verified value visible and sets pending_review. A repeated proposal updates its last_seen_at. A superseded proposal cannot be approved. last_fetched_at records live observations. last_verified_at records confirmation of the stored critical facts.
+
+Use live/submission.md, live/quality.json and the linked workflow from the same run for the assignment submission. Stored-card totals include historical accepted cards. Run outcomes describe the current refresh. Review failures before quoting coverage.
