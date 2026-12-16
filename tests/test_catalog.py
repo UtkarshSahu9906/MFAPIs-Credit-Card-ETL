@@ -26,7 +26,7 @@ class CatalogTests(unittest.TestCase):
             source["evidence"]=["Annual fee: INR 500"]
             self.assertEqual(run(), {"flagged":1})
             self.assertEqual(store.export()[0]["annual_fee"],200)
-            observation = store.sql("SELECT observation_id FROM mf_history WHERE verification_status='flagged'").fetchone()[0]
+            observation = store.sql("SELECT observation_id FROM card_history WHERE verification_status='flagged'").fetchone()[0]
             review(store,observation,"approve")
             self.assertEqual(store.export()[0]["annual_fee"],500)
             self.assertEqual(store.export()[0]["version"],2)

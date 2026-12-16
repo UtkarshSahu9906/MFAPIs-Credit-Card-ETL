@@ -16,7 +16,7 @@ class RefreshTests(unittest.TestCase):
         return self.store.observe(self.source,payload,issues,"hash"+str(day),"html",f"2026-12-{day:02}T00:00:00+00:00")
 
     def pending(self):
-        return self.store.sql("SELECT observation_id FROM mf_history WHERE verification_status='flagged' AND source_url=?", (self.source["source_url"],)).fetchall()
+        return self.store.sql("SELECT observation_id FROM card_history WHERE verification_status='flagged' AND source_url=?", (self.source["source_url"],)).fetchall()
 
     def card(self):
         return next(c for c in self.store.export() if c["card_name"]==self.source["card_name"])
